@@ -16,7 +16,9 @@
   var form = document.getElementById('enquiry');
   if (form) form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var f = form.elements, err = document.getElementById('form-err'), miss = [];
+    var f = form.elements, err = document.getElementById('form-err'), ok = document.getElementById('form-ok');
+    var btn = form.querySelector('button[type="submit"]'), miss = [];
+    ok.hidden = true;
     if (f._gotcha && f._gotcha.value) return;
     if (!f.name.value.trim()) miss.push('full name');
     if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) miss.push('a valid work email');
@@ -24,9 +26,28 @@
     if (!f.message.value.trim()) miss.push('message');
     if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; return; }
     err.textContent = '';
-    var subject = 'Enquiry: ' + f.topic.value + ' - ' + f.name.value.trim();
-    var body = 'Name: ' + f.name.value.trim() + '\nEmail: ' + f.email.value.trim() + '\nOrganisation: ' +
-      (f.organisation.value.trim() || '-') + '\nEnquiry type: ' + f.topic.value + '\n\n' + f.message.value.trim();
-    window.location.href = 'mailto:enterprise@lojicli.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    btn.disabled = true;
+    var payload = {
+      access_key: '33b14ca3-e50d-4d01-9c80-599a03b04ff0',
+      subject: 'lojicli.com enquiry: ' + f.topic.value + ' - ' + f.name.value.trim(),
+      from_name: 'lojicli.com website',
+      name: f.name.value.trim(),
+      email: f.email.value.trim(),
+      organisation: f.organisation.value.trim() || '-',
+      enquiry_type: f.topic.value,
+      message: f.message.value.trim(),
+      botcheck: ''
+    };
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (res) {
+        if (res && res.success) { form.reset(); ok.hidden = false; }
+        else { err.textContent = 'Sorry, your enquiry could not be sent. Please email enterprise@lojicli.com instead.'; }
+      })
+      .catch(function () { err.textContent = 'Sorry, your enquiry could not be sent. Please check your connection or email enterprise@lojicli.com instead.'; })
+      .then(function () { btn.disabled = false; });
   });
 })();

@@ -3450,3 +3450,9 @@ html {
 .mnav a.mcta{margin-top:8px;padding:12px 20px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-weight:600;font-size:14px;text-align:center}
 @media (min-width:768px){.mnav,.mnav.open{display:none}}
 .form-err{color:#F08A8A;font-size:13px}
+
+.form-ok{color:hsl(var(--primary));font-size:14px;font-weight:500}
+.form-ok[hidden]{display:none}
+.form-alt{font-size:13px;color:hsl(var(--muted-foreground))}
+.form-alt a{color:hsl(var(--primary));text-decoration:none}
+.form-alt a:hover{text-decoration:underline}
