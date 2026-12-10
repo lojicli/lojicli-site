@@ -1,0 +1,14 @@
+/* Lojicli brand tokens v0.1 | 23 November 2026 | Lojicli Pty Ltd */
+:root {
+  --lojicli-midnight: #1a1a2c;  /* logo ink, dark ground */
+  --lojicli-diamond: #3dbfcb;   /* diamonds, highlights on midnight; not text on white */
+  --lojicli-signal: #00b4a8;    /* buttons and links on midnight */
+  --lojicli-deep-teal: #007a72; /* teal text and links on white */
+  --lojicli-cobalt: #0066b4;    /* secondary actions on white */
+  --lojicli-haze: #8a8abd;      /* muted text on midnight */
+  --lojicli-mist: #f5f5f5;      /* text on midnight, light grounds */
+  --lojicli-rule: #484866;      /* borders on midnight */
+
+  --lojicli-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --lojicli-font-body: 'Inter', system-ui, sans-serif;
+}

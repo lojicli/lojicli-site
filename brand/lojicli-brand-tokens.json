@@ -1,0 +1,16 @@
+{
+  "name": "Lojicli",
+  "version": "0.1",
+  "date": "2026-11-23",
+  "color": {
+    "midnight": "#1a1a2c",
+    "diamond": "#3dbfcb",
+    "signal": "#00b4a8",
+    "deepTeal": "#007a72",
+    "cobalt": "#0066b4",
+    "haze": "#8a8abd",
+    "mist": "#f5f5f5",
+    "rule": "#484866"
+  },
+  "font": { "display": "Space Grotesk", "body": "Inter" }
+}
