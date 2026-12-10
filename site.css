@@ -113,6 +113,7 @@ a:hover{text-decoration-thickness:2px}
 .aside{border-left:2px solid var(--diamond);padding:.25rem 0 .25rem 1.25rem;color:var(--soft)}
 .aside h3{color:var(--ink)}
 .aside p:last-child{margin-bottom:0}
+.portrait{display:block;width:12rem;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 
 /* engagement blocks */
 .engagement{padding-block:calc(var(--band)*.75)}
@@ -121,7 +122,7 @@ a:hover{text-decoration-thickness:2px}
 
 /* principles and cards */
 .principle h3{display:flex;align-items:center;gap:.6rem}
-.principle p{color:var(--haze);margin:0}
+.principle p{color:var(--mist);margin:0}
 .paper .principle p{color:var(--soft)}
 .card{border-top:2px solid var(--midnight);padding-top:1.25rem}
 .card .sub{color:var(--deep-teal);font-weight:500;margin-bottom:.75rem}
@@ -132,6 +133,11 @@ a:hover{text-decoration-thickness:2px}
 .dark .ticks li{color:var(--haze)}
 .quote{font-family:var(--display);font-weight:600;font-size:var(--s-heading);line-height:1.25;letter-spacing:-.015em;max-width:30ch;margin:0}
 .creds{color:var(--haze);font-size:.9375rem;margin-top:calc(var(--gap)*1.25);padding-top:1.25rem;border-top:1px solid var(--rule);max-width:none}
+
+.tag{display:inline-block;font:500 .75rem/1 var(--body);color:var(--deep-teal);border:1px solid var(--deep-teal);padding:.4em .7em;margin:0 0 .9rem}
+.card .tag{color:var(--deep-teal)}
+.more{margin:calc(var(--gap)*1.25) 0 0}
+.gap-top{margin-top:2rem}
 
 /* call to action */
 .cta{background:var(--mist)}
