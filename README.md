@@ -2,7 +2,7 @@
 
 Static site for Lojicli Pty Ltd, served at lojicli.com from GitHub Pages. Plain HTML and one small stylesheet, no build step. Originally a rebuild of a GoDaddy Airo template (see _archive/); restyled in December 2026 to the "Board paper" direction.
 
-- index.html, software.html, solutions.html (Products), consulting.html, about.html, contact.html: the pages. delivery.html only redirects to consulting.html
+- index.html, software.html, products.html, consulting.html, about.html, contact.html: the pages. delivery.html and solutions.html only redirect, to consulting.html and products.html
 - privacy.html and terms.html: the Privacy Policy and Terms of Use
 - fonts/: self-hosted Space Grotesk and Inter (no Google Fonts requests)
 - site.css: the whole stylesheet (about 11 KB), built from the brand tokens
